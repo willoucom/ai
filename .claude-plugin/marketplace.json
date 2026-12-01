@@ -8,7 +8,7 @@
     {
       "name": "wj",
       "source": "./plugins/wj",
-      "description": "Output style that sets a lean working discipline, hooks that guard Bash commands and commit messages and give Claude the code-style rules, and skills to work on an issue in its own worktree and VS Code window and to lint the Markdown files of a repository."
+      "description": "Output style that sets a lean working discipline, hooks that guard Bash commands and commit messages and give Claude the code-style rules, and a skill to lint the Markdown files of a repository."
     }
   ]
 }

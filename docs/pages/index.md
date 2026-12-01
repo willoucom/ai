@@ -1,7 +1,7 @@
 # wj-plugins
 
-**Claude Code plugins that keep Claude on the request, guard its shell
-commands and its commits, and take an issue from creation to merge.**
+**Claude Code plugins that keep Claude on the request and guard its shell
+commands and its commits.**
 
 ```bash
 claude plugin marketplace add willoucom/ai
@@ -29,11 +29,6 @@ holds an external reference.
 **Your code-style rules, from the first message.**
 [wj](plugins/wj.md) gives Claude its code-style rules at the start of every
 session, for the code it writes and the code it reviews.
-
-**One issue, one worktree, one window.**
-[wj](plugins/wj.md) drafts an issue in the template of the repository, opens
-it in its own worktree and VS Code window, and merges it after your
-confirmation once its CI passes.
 
 ## Get started
 

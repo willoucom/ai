@@ -106,17 +106,7 @@ A `SessionStart` hook adds the code-style rules of
 session and after a resume, a `/clear` or a compaction. Claude applies them to
 the code it writes and to the code it reviews.
 
-## The issue skills
-
-`/wj:issue-create` writes the issue in an issue template of the repository
-or, without one, in a basic template it proposes, from
-[`skills/issue-create/templates/`](skills/issue-create/templates/). A bug
-issue is functional and/or technical, a feature issue is functional only.
-
-The issue skills work with GitHub (`gh`) or GitLab (`glab`), depending on the
-`origin` remote of the repository.
-
 ## Turn it off
 
-To turn off the output style, the hooks and the skills, disable the plugin:
+To turn off the output style, the hooks and the skill, disable the plugin:
 `claude plugin disable wj@wj-plugins`.

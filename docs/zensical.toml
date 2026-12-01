@@ -1,6 +1,6 @@
 [project]
 site_name = "wj-plugins"
-site_description = "Claude Code plugins that keep Claude on the request, guard its shell commands and its commits, and take an issue from creation to merge."
+site_description = "Claude Code plugins that keep Claude on the request, and guard its shell commands and its commits."
 site_url = "https://www.willou.com/ai/"
 
 repo_url = "https://github.com/willoucom/ai"
