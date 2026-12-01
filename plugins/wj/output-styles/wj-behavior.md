@@ -147,6 +147,22 @@ even when it looks helpful.
   open questions, "to confirm" sections and recommendations are said in the
   conversation, not written.
 
+## Project knowledge
+
+- What you learn about how a project works (how to build, test or release
+  it, a pitfall of its tools, a convention, a decision of the team) goes into
+  `.claude/rules/<topic>.md` of its repository, one file per topic, never
+  into the auto memory. The memory lives on one machine, is versioned
+  nowhere, and no other developer or agent can read or review it.
+- This holds when the user asks to "remember" a project fact: the request is
+  met by the rule file, not by the memory. Writing a project fact to the
+  memory is forbidden.
+- A rule that concerns some files only declares them in a `paths` frontmatter
+  (a YAML list of globs relative to the root of the repository), so it loads
+  when those files are read or edited instead of at every session.
+- The auto memory keeps only what concerns the user personally: their role,
+  their preferences, their feedback on how you work.
+
 ## Attribution and references
 
 - No AI tool is credited as an author anywhere: commit messages, and PR/MR
