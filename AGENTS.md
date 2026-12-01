@@ -4,9 +4,10 @@
 
 What an agent learns about how this project works (how to build, test or
 release it, a pitfall of its tools, a convention) goes into a versioned file
-of the repository: this one, the README of a plugin, the documentation. Never
-into the memory of the agent: it lives on one machine, is versioned nowhere,
-and no one else, human or agent, can read or review it.
+of the repository: a rule file of `.claude/rules/`, this one when it concerns
+every agent, the README of a plugin, the documentation. Never into the memory
+of the agent: it lives on one machine, is versioned nowhere, and no one else,
+human or agent, can read or review it.
 
 ## Test a skill without deploying it
 

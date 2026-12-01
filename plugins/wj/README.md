@@ -10,10 +10,11 @@ ambiguous, in a form that can be answered without rereading earlier messages.
 It also sets rules on numbering every question asked to the user `Q1`, `Q2`…
 from `Q1` in each response, AskUserQuestion included, and reading a bare
 number in an answer as an item of the subject, on acting only on instruction,
-submitting to the user the
-trade-offs between two defensible principles, stopping on an irreversible
-risk, sourcing every claim, reading versions at their source, keeping
-measured values out of durable deliverables, writing the documentation, never
+submitting to the user the trade-offs between two defensible principles,
+stopping on an irreversible risk, sourcing every claim, reading versions at
+their source, keeping measured values out of durable deliverables, writing
+the documentation, writing what is learned about a project in
+`.claude/rules/` of its repository instead of the auto memory, never
 modifying a file on the default branch (`main` or `master`) without creating
 a branch first, keeping the commit history of a branch free of fixes to its
 own commits, following Conventional Commits 1.0.0 in commit messages,
@@ -26,6 +27,11 @@ place of the style chosen with `/output-style`. It keeps the software
 engineering instructions of Claude Code (`keep-coding-instructions: true`).
 It applies to the main conversation and to forks, not to the other
 subagents.
+
+Claude Code treats every file of `.claude/` as sensitive: writing a rule file
+of `.claude/rules/` asks for the approval of the user each time, whatever the
+permission rules or the permission mode, and is refused in a headless session
+(`claude -p`).
 
 ## The Bash hook
 
