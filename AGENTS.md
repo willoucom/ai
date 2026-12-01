@@ -9,17 +9,15 @@ every agent, the README of a plugin, the documentation. Never into the memory
 of the agent: it lives on one machine, is versioned nowhere, and no one else,
 human or agent, can read or review it.
 
-## Raise the version of a plugin in every PR that changes it
+## Declare no version for a plugin
 
-A PR that changes a file of `plugins/wj/` raises `version` in
-`plugins/wj/.claude-plugin/plugin.json` by one. The version is a counter held
-in the major: `1.0.0`, `2.0.0`, `3.0.0`… It is set there and nowhere else, not
-in `.claude-plugin/marketplace.json`.
-
-The sync of the marketplace from claude.ai only picks up a PR merged to `main`
-that raises the version. Claude Code, once a plugin declares a version, only
-updates it when that version changes. A change without a raised version
-reaches no one. The workflow `Plugin version` refuses such a PR.
+Neither `plugins/wj/.claude-plugin/plugin.json` nor the `wj` entry of
+`.claude-plugin/marketplace.json` has a `version` field. Without one, Claude
+Code takes the version of the plugin from the commit of the marketplace, so
+every commit merged to `main` reaches the users whose marketplace `wj-plugins`
+has auto-update on. With one, users stay on their copy until the string
+changes, whatever the commits
+([host-marketplace, "Release a new version"](https://code.claude.com/docs/en/plugins/host-marketplace)).
 
 ## Test a skill without deploying it
 
