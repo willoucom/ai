@@ -1,7 +1,7 @@
 # wj-plugins
 
-**Claude Code plugins that keep Claude on the request, guard its shell
-commands and its commits, and take an issue from creation to merge.**
+**Claude Code plugins that keep Claude on the request and guard its shell
+commands and its commits.**
 
 **[Read the documentation](https://www.willou.com/ai/)**
 
@@ -13,8 +13,6 @@ The [wj](plugins/wj/) plugin:
   your commits.
 - Bash commands you can approve at a glance, one simple command at a time.
 - Your code-style rules, from the first message of every session.
-- One issue, one worktree, one VS Code window, from its creation to its
-  merge.
 
 ## Install
 
