@@ -1,0 +1,38 @@
+name: Plugin version
+
+# The claude.ai sync of the marketplace, and the auto-update of Claude Code
+# once a plugin declares a version, only pick up a change whose version was
+# raised. The version of wj is a counter held in the major: 1.0.0, 2.0.0…
+
+on:
+  pull_request:
+    paths:
+      - "plugins/wj/**"
+
+permissions:
+  contents: read
+
+jobs:
+  raised:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check that the version of wj is raised
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          MANIFEST: plugins/wj/.claude-plugin/plugin.json
+        run: |
+          head=$(jq -r '.version // empty' "$MANIFEST")
+          base=$(git show "$BASE_SHA:$MANIFEST" | jq -r '.version // "0.0.0"')
+          if ! [[ $head =~ ^[1-9][0-9]*\.0\.0$ ]]; then
+            echo "::error file=$MANIFEST::version must be a counter in the major, such as 2.0.0; found '$head'"
+            exit 1
+          fi
+          if (( ${head%%.*} <= ${base%%.*} )); then
+            echo "::error file=$MANIFEST::raise version above $base, to $(( ${base%%.*} + 1 )).0.0"
+            exit 1
+          fi
+          echo "wj: $base -> $head"
