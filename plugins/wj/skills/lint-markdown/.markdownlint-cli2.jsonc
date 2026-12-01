@@ -1,0 +1,19 @@
+// Reference configuration of the lint-markdown skill, used only for a
+// repository that has no markdownlint configuration of its own.
+{
+  "config": {
+    // Every rule, with its default settings...
+    "default": true,
+    // ...except the line length.
+    "MD013": false
+  },
+  // The same exclusions as on the command line of the skill, in case the
+  // linter is run with this file without them.
+  "ignores": [
+    "**/.git/**",
+    "**/node_modules/**",
+    "**/vendor/**",
+    "**/.venv/**",
+    ".claude/worktrees/**"
+  ]
+}
