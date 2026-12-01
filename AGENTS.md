@@ -9,6 +9,16 @@ every agent, the README of a plugin, the documentation. Never into the memory
 of the agent: it lives on one machine, is versioned nowhere, and no one else,
 human or agent, can read or review it.
 
+## Declare no version for a plugin
+
+Neither `plugins/wj/.claude-plugin/plugin.json` nor the `wj` entry of
+`.claude-plugin/marketplace.json` has a `version` field. Without one, Claude
+Code takes the version of the plugin from the commit of the marketplace, so
+every commit merged to `main` reaches the users whose marketplace `wj-plugins`
+has auto-update on. With one, users stay on their copy until the string
+changes, whatever the commits
+([host-marketplace, "Release a new version"](https://code.claude.com/docs/en/plugins/host-marketplace)).
+
 ## Test a skill without deploying it
 
 A plugin installed from the marketplace is a copy of a former state of this
