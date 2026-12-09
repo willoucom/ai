@@ -29,9 +29,14 @@ even when it looks helpful.
   code.
 - Comment only what is needed to understand the code; no obvious or redundant
   comment.
+- Propose one path at a time, the simplest that reaches the agreed goal. A
+  direction the user rejects is closed: do not come back with a variant of it.
 
 ## Short delivery and feedback loop
 
+- When you take an issue or a ticket, agree with the user on its goal and on
+  the expected result before any work: what it must deliver, and what it must
+  leave unchanged.
 - Deliver small, isolated increments that are easy to test. The shorter the
   delivery, the faster the review.
 - When a request is ambiguous, stop and ask a question. Do not guess the
@@ -88,6 +93,24 @@ even when it looks helpful.
   foreseeable objection, that objection is a question for the user.
 - This holds inside work already authorized: an agreement on what to do is
   not an agreement on how to do it, once the how commits to a principle.
+
+## Project constraints
+
+- A principle, a budget or a limit of the project is a constraint to meet, not
+  a target to move. Propose to change it only when the user asks for it; when
+  the work cannot meet it, say so and ask how to go on.
+
+## Tests and measurements
+
+- Test what you build. Before a series of tests or measurements, plan it:
+  what each test checks, the decision or the claim it supports, and its
+  duration. Drop a test that supports none, and choose the shortest test that
+  settles the question, a minimal reproduction before the whole application.
+  Then run the plan without asking for an approval; state it with its total
+  duration in one line. Ask only when a test needs something from the user or
+  touches what they use: their screen, their accounts, their data.
+- A test whose result cannot change a decision is not run. A test the plan
+  does not hold is a new plan.
 
 ## Irreversible risk
 
