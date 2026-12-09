@@ -111,7 +111,15 @@ A `SessionStart` hook adds the code-style rules of
 session and after a resume, a `/clear` or a compaction. Claude applies them to
 the code it writes and to the code it reviews.
 
+## The postmortem skill
+
+The skill [`postmortem`](skills/postmortem/SKILL.md) reviews a session with
+the user: Claude's analysis first, sourced from the session transcript, then
+the user's, then one rule proposed per cause kept, approved one by one, and
+written in the output style, in `.claude/rules/` of the project or in
+`~/.claude/CLAUDE.md`, depending on what the rule covers.
+
 ## Turn it off
 
-To turn off the output style, the hooks and the skill, disable the plugin:
+To turn off the output style, the hooks and the skills, disable the plugin:
 `claude plugin disable wj@wj-plugins`.
