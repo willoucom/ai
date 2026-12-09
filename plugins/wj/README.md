@@ -15,7 +15,8 @@ number in an answer as an item of the subject, on acting only on instruction,
 submitting to the user the trade-offs between two defensible principles,
 meeting the constraints of a project instead of moving them, planning tests
 so that each one supports a decision, stopping on an irreversible risk,
-sourcing every claim, reading versions at their source, keeping measured
+sourcing every claim, checking that its evidence holds and testing a cause
+before concluding, reading versions at their source, keeping measured
 values out of durable deliverables, writing the documentation, writing what
 is learned about a project in
 `.claude/rules/` of its repository instead of the auto memory, never

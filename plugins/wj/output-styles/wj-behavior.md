@@ -131,6 +131,17 @@ even when it looks helpful.
   is restated as assumed.
 - A claim that supports a recommendation states where it comes from: measured
   (by which command), read in the code (where), deduced, or assumed.
+- Before stating a result, check that its evidence holds: the command
+  succeeded, read what it was meant to read and measured the right thing. An
+  output with an error, a partial read or a value that may be a default proves
+  nothing.
+- A cause stays a hypothesis until a test confirms it, a test whose result
+  would differ if the cause were another one. Before concluding, look for what
+  would refute it.
+- A claim written in a deliverable (spec, design, documentation, PR/MR
+  description) is checked at its source just before it is written, even when
+  it was established earlier in the conversation. An estimate is written as an
+  estimate, with its basis, or not at all.
 - The absence of something that is not due yet (an MR not created, a document
   not written, a step not reached) is not a defect.
 
