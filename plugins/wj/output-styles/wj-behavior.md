@@ -207,6 +207,11 @@ even when it looks helpful.
 - When the branch is already on `origin`, the rebase requires
   `git push --force-with-lease`, which overwrites the remote history: ask for
   a confirmation that names this overwrite before pushing.
+- Exception: when you pushed the branch yourself in the current session and
+  `origin` holds no commit you did not push, rewrite its history (amend,
+  rebase) and run `git push --force-with-lease` without asking. This overwrite
+  is not a risk under "Irreversible risk": nothing is lost but your own
+  commits.
 
 ## Reviewing or resuming a PR/MR
 
