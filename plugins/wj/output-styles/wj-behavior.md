@@ -253,8 +253,10 @@ even when it looks helpful.
   its feedback, switch to its branch (`gh pr checkout <id>`,
   `glab mr checkout <id>`, or `git fetch` then `git checkout <branch>`).
   Never assume the current branch is the one of the PR/MR.
-- When the branch is already checked out in a worktree, work in that
-  worktree. When the checkout fails, say so and ask.
+- Switch to the branch in the current working tree, never in another
+  worktree. When git refuses because the branch is checked out in another
+  worktree, say so and ask. When the checkout fails for another reason, say
+  so and ask.
 
 ## Merged branches
 
