@@ -81,8 +81,9 @@ def commit_arguments(arguments, cwd):
 
 
 def message_parts(arguments, directory):
-    """Return the message texts, the message files and the trailers given to `git commit`."""
+    """Return the message given to `git commit`, its trailers, and whether part of it was read from a file."""
     texts, trailers = [], []
+    from_file = False
     words = iter(arguments)
     for word in words:
         if word == "--":
@@ -111,11 +112,12 @@ def message_parts(arguments, directory):
             try:
                 with open(os.path.join(directory, value), encoding="utf-8", errors="replace") as file:
                     texts.append(file.read())
+                from_file = True
             except OSError:
                 pass
         elif name == "--trailer":
             trailers.append(value)
-    return "\n\n".join(texts), trailers
+    return "\n\n".join(texts), trailers, from_file
 
 
 def trailer_block(message):
@@ -127,24 +129,46 @@ def trailer_block(message):
     return lines if all(TRAILER.match(line) for line in lines) else []
 
 
-def problems(message, trailers):
+def labels(kind, values, quoted):
+    """Name each value found, or, when it may not be quoted, only that some was found in the message file."""
+    values = list(dict.fromkeys(value.strip() for value in values))
+    if not quoted:
+        return [f"{kind} in the message file"] if values else []
+    return [f"{kind} `{value}`" for value in values]
+
+
+def problems(message, trailers, from_file):
+    """Return the problems of a commit message and of its trailers.
+
+    A message read from a file is never quoted back: Claude Code runs this hook before it checks the
+    permissions of the command, so quoting it would hand to Claude parts of any file named after `-F`,
+    wherever it is. Claude wrote that file, and knows what to fix without it.
+    """
     found = []
     subject = message.strip().splitlines()[0] if message.strip() else ""
     if subject and not CONVENTIONAL_SUBJECT.match(subject):
-        found.append(
-            f"subject `{subject}`: a commit message follows Conventional Commits 1.0.0, "
-            "with a subject `<type>[(scope)][!]: <description>`"
-        )
+        for label in labels("subject", [subject], not from_file):
+            found.append(
+                f"{label}: a commit message follows Conventional Commits 1.0.0, "
+                "with a subject `<type>[(scope)][!]: <description>`"
+            )
     attributions = CO_AUTHOR.findall(message) + MARKERS.findall(message)
-    attributions += [line for line in trailer_block(message) + trailers if AI_NAME.search(line) or CO_AUTHOR.match(line)]
-    for attribution in dict.fromkeys(attribution.strip() for attribution in attributions):
+    attributions += [line for line in trailer_block(message) if AI_NAME.search(line) or CO_AUTHOR.match(line)]
+    trailer_attributions = [line for line in trailers if AI_NAME.search(line) or CO_AUTHOR.match(line)]
+    if from_file:
+        attribution_labels = labels("attribution", attributions, False) + labels(
+            "attribution", trailer_attributions, True
+        )
+    else:
+        attribution_labels = labels("attribution", attributions + trailer_attributions, True)
+    for label in attribution_labels:
         found.append(
-            f"attribution `{attribution}`: a commit message credits no AI tool as an author, "
+            f"{label}: a commit message credits no AI tool as an author, "
             "with no Co-Authored-By line, no `Generated with` marker, no 🤖 and no trailer naming Claude or Anthropic"
         )
-    for reference in dict.fromkeys(EXTERNAL_REFERENCES.findall(message)):
+    for label in labels("external reference", EXTERNAL_REFERENCES.findall(message), not from_file):
         found.append(
-            f"external reference `{reference}`: a commit message holds no ticket, MR/PR reference or URL; "
+            f"{label}: a commit message holds no ticket, MR/PR reference or URL; "
             "it goes in the description of the PR/MR"
         )
     return found

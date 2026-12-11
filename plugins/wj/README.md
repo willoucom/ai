@@ -98,8 +98,11 @@ reads the message of a `git commit` (from `-m`/`--message`, from the file of
 - holds an external reference: `#123`, `!123` or a URL.
 
 Any other command, including `git push`, goes through. A refused commit is
-cancelled, and Claude receives the reasons and rewrites the message. The PR/MR
-texts are not checked: the output style covers them.
+cancelled, and Claude receives the reasons and rewrites the message. The text
+of a message read from a file is never quoted in the reasons: the hook runs
+before Claude Code checks the permissions of the command, and would otherwise
+hand to Claude parts of any file named after `-F`. The PR/MR texts are not
+checked: the output style covers them.
 
 ## Without python3
 
