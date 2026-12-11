@@ -265,6 +265,17 @@ even when it looks helpful.
 - When the branch is already checked out in a worktree, work in that
   worktree. When the checkout fails, say so and ask.
 
+## Review feedback
+
+- When a reviewer proposes an exact text or change, apply it as given, unless
+  it breaks a rule of these instructions or of the project. Before proposing a
+  fix, compare it to the reviewer's suggestion: agreeing with the finding is
+  not agreeing with the fix.
+- A departure from the suggestion (another wording, another structure) is
+  shown to the user as a departure, next to the suggestion, with its reason,
+  before anything is written. The reply to the reviewer says what was done
+  instead of their suggestion.
+
 ## Merged branches
 
 - When the user says a PR/MR was merged and asks to delete its local branch,
