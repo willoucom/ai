@@ -1,37 +1,19 @@
 #!/bin/sh
-# Lint every Markdown file of the repository from its root, fix what can be
-# fixed automatically, and report the rest.
+# Install the linter in the directory of this skill, from its lockfile, then
+# lint the repository with lint.mjs.
 #
-# The version of the linter is pinned: `npx --yes` downloads and runs the
-# package without asking, so the code it runs changes only with a reviewed
-# change of this file.
+# npm runs in the directory of the skill, never in the linted repository, so
+# that the .npmrc and the node_modules of the repository cannot replace the
+# linter. `npm ci` installs exactly the versions of package-lock.json and
+# checks their integrity hashes; install scripts are not run.
 set -e
 
-version=0.24.2
-reference="$(dirname "$0")/.markdownlint-cli2.jsonc"
+skill="$(cd "$(dirname "$0")" && pwd)"
 
-cd "$(git rev-parse --show-toplevel)"
-
-# Every Markdown file of the tree, tracked or not, except the `.git`
-# directories, the dependencies, and the worktrees under `.claude/worktrees`:
-# each holds a whole checkout of its own, whose work in progress `--fix` would
-# otherwise rewrite. They stay on the command line, so that they also apply to
-# a repository that has its own configuration.
-set -- --fix "**/*.md" "#**/.git" "#**/node_modules" "#**/vendor" "#**/.venv" "#.claude/worktrees"
-
-# The linter reads the configuration of the repository by itself.
-for file in \
-  .markdownlint-cli2.jsonc .markdownlint-cli2.yaml .markdownlint-cli2.cjs .markdownlint-cli2.mjs \
-  .markdownlint.jsonc .markdownlint.json .markdownlint.yaml .markdownlint.yml .markdownlint.cjs .markdownlint.mjs
-do
-  if [ -f "$file" ]; then
-    exec npx --yes "markdownlint-cli2@$version" "$@"
-  fi
-done
-# A `markdownlint-cli2` key of `package.json` holds a configuration when its
-# value is an object; a dependency of the same name has a string.
-if [ -f package.json ] && grep -Eq '"markdownlint-cli2"[[:space:]]*:[[:space:]]*\{' package.json; then
-  exec npx --yes "markdownlint-cli2@$version" "$@"
+# Install again only when the lockfile changed since the last install.
+if ! cmp -s "$skill/package-lock.json" "$skill/node_modules/.installed-lock.json"; then
+  (cd "$skill" && npm ci --ignore-scripts --no-audit --no-fund --loglevel=error)
+  cp "$skill/package-lock.json" "$skill/node_modules/.installed-lock.json"
 fi
 
-exec npx --yes "markdownlint-cli2@$version" --config "$reference" "$@"
+exec node "$skill/lint.mjs"
