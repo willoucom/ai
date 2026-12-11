@@ -7,8 +7,8 @@
     // ...except the line length.
     "MD013": false
   },
-  // The same exclusions as on the command line of lint.sh, in case the
-  // linter is run with this file without them.
+  // The same exclusions as in lint.mjs, in case the linter is run with this
+  // file without it.
   "ignores": [
     "**/.git/**",
     "**/node_modules/**",
