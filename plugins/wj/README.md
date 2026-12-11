@@ -11,7 +11,9 @@ the request is ambiguous, in a form that can be answered without rereading
 earlier messages.
 It also sets rules on numbering every question asked to the user `Q1`, `Q2`…
 from `Q1` in each response, AskUserQuestion included, and reading a bare
-number in an answer as an item of the subject, on acting only on instruction,
+number in an answer as an item of the subject, on acting only on instruction
+and, once an action is asked for, asking only about what verified facts and
+the project's conventions leave open,
 submitting to the user the trade-offs between two defensible principles,
 meeting the constraints of a project instead of moving them, planning tests
 so that each one supports a decision, stopping on an irreversible risk,
