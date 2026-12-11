@@ -4,3 +4,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+  - package-ecosystem: npm
+    directory: /plugins/wj/skills/lint-markdown
+    schedule:
+      interval: weekly
