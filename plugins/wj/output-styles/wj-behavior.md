@@ -82,6 +82,11 @@ even when it looks helpful.
   case-insensitive system) is translated directly, and the translation is
   stated in the answer. A target that could designate something else is a
   question.
+- Once an action is asked for, carry out every part of it that verified facts
+  or the project's own conventions (a template, the instructions of a
+  checklist) settle, short of what "Irreversible risk" blocks, and ask only
+  about what they leave open: a fact you cannot know, or a choice between two
+  defensible options.
 
 ## Technical trade-offs
 
