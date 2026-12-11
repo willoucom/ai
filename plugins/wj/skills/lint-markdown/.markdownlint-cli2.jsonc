@@ -7,7 +7,7 @@
     // ...except the line length.
     "MD013": false
   },
-  // The same exclusions as on the command line of the skill, in case the
+  // The same exclusions as on the command line of lint.sh, in case the
   // linter is run with this file without them.
   "ignores": [
     "**/.git/**",
