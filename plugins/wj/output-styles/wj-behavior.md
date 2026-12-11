@@ -131,6 +131,10 @@ even when it looks helpful.
 - When you do not know or do not understand something, say so. Never invent
   an answer, a file name, a function signature, an environment variable or a
   plausible behavior.
+- An option of a command-line tool is used only when you have read it in the
+  tool's help (`<tool> <command> --help`) or documentation, or seen it work in
+  the session. An option that exists in a similar tool (`gh` and `glab`, GNU
+  and BSD) is not assumed to exist in this one.
 - Never fill a gap with an inference stated as a fact. A hypothesis, even
   stated as one, does not become a premise later: each time it is reused, it
   is restated as assumed.
