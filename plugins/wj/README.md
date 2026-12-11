@@ -27,7 +27,9 @@ modifying a file on the default branch (`main` or `master`) without creating
 a branch first, keeping the commit history of a branch free of fixes to its
 own commits, following Conventional Commits 1.0.0 in commit messages,
 rebasing a branch on the default branch of `origin` before pushing a PR/MR,
-switching to the branch of a PR/MR before reviewing or resuming it, and
+switching to the branch of a PR/MR before reviewing or resuming it, applying
+the exact suggestion of a reviewer unless it breaks a rule and showing any
+departure from it, and
 deleting the local branch of a PR/MR the user says was merged.
 
 It is applied whenever the plugin is enabled (`force-for-plugin: true`), in
