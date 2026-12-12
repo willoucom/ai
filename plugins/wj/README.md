@@ -82,6 +82,12 @@ skipped to find the program.
 A refused command is cancelled, and Claude receives the reasons and how to
 rewrite it.
 
+So that Claude writes the allowed form from the first try, the rules of
+[`bash-rules.md`](bash-rules.md) are added to its context: by a
+`SessionStart` hook in the main conversation, and by the `SubagentStart` hook
+of the [code-style rules](#the-code-style-rules) in every subagent. A change to the rules of `hooks/check-bash.py` changes
+`bash-rules.md` in the same commit.
+
 ## The commit hook
 
 A second `PreToolUse` hook on the Bash tool,
@@ -110,7 +116,9 @@ Both hooks run with `python3`. When `python3` is not installed, their entry
 points [`hooks/check-bash.sh`](hooks/check-bash.sh) and
 [`hooks/check-commit.sh`](hooks/check-commit.sh) let every command through,
 and warn both the user and Claude that the commands and the commit messages
-are not checked.
+are not checked. The `SubagentStart` hook needs `python3` too: without it,
+its entry point [`hooks/subagent-context.sh`](hooks/subagent-context.sh)
+adds no rule to the subagents.
 
 ## The code-style rules
 
@@ -118,6 +126,11 @@ A `SessionStart` hook adds the code-style rules of
 [`code-style.md`](code-style.md) to the context of Claude, at the start of a
 session and after a resume, a `/clear` or a compaction. Claude applies them to
 the code it writes and to the code it reviews.
+
+A `SubagentStart` hook,
+[`hooks/subagent-context.py`](hooks/subagent-context.py), adds these rules
+and the Bash rules of [`bash-rules.md`](bash-rules.md) to the context of
+every subagent when it starts.
 
 ## The postmortem skill
 
