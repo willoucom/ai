@@ -1,0 +1,92 @@
+name: SkillSpector
+
+on:
+  pull_request:
+    paths:
+      - "plugins/**/skills/**"
+      - ".github/skillspector/**"
+      - ".github/workflows/skillspector.yml"
+  # Code scanning compares the alerts of a pull request with those of the
+  # default branch, which therefore needs an analysis of its own.
+  push:
+    branches: [main]
+    paths:
+      - "plugins/**/skills/**"
+      - ".github/skillspector/**"
+      - ".github/workflows/skillspector.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      skills: ${{ steps.list.outputs.skills }}
+    steps:
+      # Every action is pinned to the SHA of a commit, which cannot be moved
+      # like a tag; Dependabot updates the SHA and its version comment.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: list
+        run: |
+          skills=$(find plugins -path '*/skills/*/SKILL.md' -exec dirname {} \; | sort | jq -R . | jq -sc .)
+          echo "skills=$skills" >> "$GITHUB_OUTPUT"
+
+  # One job per skill: a baseline cannot be applied to a recursive scan, and
+  # code scanning needs one category per SARIF run of the same tool.
+  scan:
+    needs: list
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        skill: ${{ fromJSON(needs.list.outputs.skills) }}
+    env:
+      SKILL: ${{ matrix.skill }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+
+      # SkillSpector publishes no release: it is installed from the SHA of a
+      # commit of its repository.
+      - run: uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git@87229b3e73177bf1970d27915b3716ecb3d78eb9
+
+      # Static analysis only: the LLM analysis would need an API key and
+      # gives results that change from one run to the next.
+      - name: Scan
+        run: |
+          baseline=".github/skillspector/$(basename "$SKILL").yaml"
+          args=()
+          if [ -f "$baseline" ]; then
+            # --show-suppressed lists the suppressed findings and their reason
+            # in the Markdown report.
+            args=(--baseline "$baseline" --show-suppressed)
+          fi
+          skillspector scan "$SKILL" --no-llm "${args[@]}" \
+            --format sarif --output skillspector.sarif \
+            --report markdown=skillspector.md
+
+      - name: Report
+        if: ${{ !cancelled() && hashFiles('skillspector.sarif') != '' }}
+        run: |
+          cat skillspector.md >> "$GITHUB_STEP_SUMMARY"
+          # Code scanning ignores the suppressions of a SARIF file: the findings
+          # suppressed by the baseline are removed, so that the baseline alone
+          # decides what is accepted. SkillSpector writes the paths relative to
+          # the skill; code scanning needs them relative to the repository.
+          jq --arg prefix "$SKILL/" \
+            '.runs[].results |= map(select((.suppressions // []) | length == 0))
+            | (.. | objects | select(has("artifactLocation")) | .artifactLocation.uri) |= $prefix + .' \
+            skillspector.sarif > skillspector-repository.sarif
+
+      - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        if: ${{ !cancelled() && hashFiles('skillspector-repository.sarif') != '' }}
+        with:
+          sarif_file: skillspector-repository.sarif
+          category: skillspector/${{ matrix.skill }}
