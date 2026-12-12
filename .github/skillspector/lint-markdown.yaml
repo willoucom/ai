@@ -1,0 +1,14 @@
+# SkillSpector baseline of plugins/wj/skills/lint-markdown: findings listed
+# here are suppressed when the skill is scanned with --baseline.
+version: 2
+scanner_version: 2.13.9
+rules: []
+fingerprints:
+- hash: sha256:48a31584f0114b080d0511e5f743671b5690a7cb8749ea0450f0d1983ab464cf
+  rule_id: PE3
+  file: lint.sh
+  reason: False positive. The matched line is a comment that names .npmrc to explain why npm runs outside the linted repository; the script reads no credential.
+- hash: sha256:34f5171a2094885cb81053a549f8655f751e3d4fa29ac07d73a48181e7ae5faf
+  rule_id: SC4
+  file: package-lock.json
+  reason: Not exploitable. markdownlint imports only the math syntax extension of micromark-extension-math and never calls the KaTeX renderer (mathHtml); micromark-extension-math requires katex ^0.16.0, so no fixed katex release fits.
