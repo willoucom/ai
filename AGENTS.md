@@ -46,3 +46,25 @@ and its last message in `"result":`.
   logged in".
 - Not `--safe-mode`: it ignores `--plugin-dir` too, and the skill is not
   loaded.
+
+## Scan a skill before opening a pull request
+
+The workflow `.github/workflows/skillspector.yml` scans every skill a pull
+request touches with SkillSpector, and fails when the risk score of a skill is
+above 50. Before opening a pull request that changes a skill or its baseline,
+run the same scan on each changed skill, from the root of the repository, so
+that a finding does not wait for the CI:
+
+```bash
+uv tool run --python 3.13 --from git+https://github.com/NVIDIA/skillspector.git@<sha> \
+  skillspector scan plugins/<plugin>/skills/<skill> --no-llm \
+  --baseline .github/skillspector/<skill>.yaml --show-suppressed
+```
+
+- `<sha>` is the commit the workflow installs, so that the local scan gives
+  the results of the CI.
+- Leave out `--baseline` and `--show-suppressed` when the skill has no
+  baseline in `.github/skillspector/`.
+- Python 3.13: the README of SkillSpector asks for 3.12 or 3.13, which have
+  prebuilt wheels of `yara-python`. With 3.14, pip builds `yara-python` from
+  source, and the build fails.
