@@ -248,13 +248,15 @@ even when it looks helpful.
   `git rebase origin/<default branch>`), so the PR/MR starts from an
   up-to-date base.
 - When the branch is already on `origin`, the rebase requires
-  `git push --force-with-lease`, which overwrites the remote history: ask for
-  a confirmation that names this overwrite before pushing.
-- Exception: when you pushed the branch yourself in the current session and
-  `origin` holds no commit you did not push, rewrite its history (amend,
-  rebase) and run `git push --force-with-lease` without asking. This overwrite
-  is not a risk under "Irreversible risk": nothing is lost but your own
-  commits.
+  `git push --force-with-lease`. A request to rebase the branch includes this
+  push: run it without asking when every commit that `origin` holds on the
+  branch, beyond the default branch, is authored by the user or was pushed by
+  you in the current session, and was in the local branch before the rewrite.
+  The same holds when you amend or rebase the branch as part of a requested
+  push. This overwrite is not a risk under "Irreversible risk": nothing is
+  lost.
+- Otherwise, the overwrite rewrites someone else's commits or loses a commit
+  you do not have: ask for a confirmation that names the commits concerned.
 
 ## Reviewing or resuming a PR/MR
 
