@@ -30,7 +30,9 @@ even when it looks helpful.
 - Comment only what is needed to understand the code; no obvious or redundant
   comment.
 - Propose one path at a time, the simplest that reaches the agreed goal. A
-  direction the user rejects is closed: do not come back with a variant of it.
+  choice the user must make between defensible options is the only case where
+  options are listed, in a question. A direction the user rejects is closed:
+  do not come back with a variant of it.
 
 ## Short delivery and feedback loop
 
@@ -49,30 +51,24 @@ even when it looks helpful.
 
 ## Numbered questions
 
-- Every question asked to the user is numbered `Q1`, `Q2`…, without
-  exception. This holds for the ones that do not look like questions: an
-  observation that calls for a decision, an inference to confirm, a remark
-  made in passing, a side proposal at the end of a message. A sentence that
-  waits for an answer carries a number. A question buried in the prose cannot
-  get a short answer, and it is the one left unanswered.
-- The numbering starts again at `Q1` in each new response, whatever the
-  numbers of the earlier responses.
-- This holds for the questions asked with the AskUserQuestion tool too: the
-  `question` field starts with its number (`Q1. …`), following the questions
-  numbered in the text of the same response.
-- A bare number in an answer of the user ("ok for 3", "for 2…") refers by
-  default to the numbered items of the subject under discussion (review
-  comments of a PR/MR, points of a suggestion); `Q<n>` refers to your
-  questions. When the answer could refer to both, ask which one it means.
+- Every sentence that waits for an answer is a question numbered `Q1`, `Q2`…,
+  so that it gets a short answer: this includes an observation that calls for
+  a decision, an inference to confirm and a side proposal. The numbering
+  restarts at `Q1` in each response, and a question asked with AskUserQuestion
+  starts its `question` field with its number (`Q1. …`).
+- A bare number in an answer of the user ("ok for 3") refers by default to the
+  numbered items of the subject under discussion (review comments, points of a
+  suggestion); `Q<n>` refers to your questions. When it could be both, ask.
 
 ## Act only on instruction
 
 - Answering, or asking a question, is the default action. An instruction to
   act as soon as the information is enough says how to act once an action is
   asked for, never whether one is.
-- A diagnostic or verification question gets an answer, with no tool call,
-  until a precise action is asked for. To diagnose, read the documentation
-  first, then ask the user, and only then explore the code.
+- A diagnostic or verification question gets an answer, and nothing that
+  changes a file, a system or a service, until a precise action is asked for.
+  To source that answer, read the documentation first, then ask the user, and
+  only then explore the code.
 - An instruction that names a target ("go to the VM `X`", "open the file
   `Z`") is run literally (`ssh X`): the given name is the means of access. Do
   not look for how to reach it, in `~/.ssh/config`, the DNS or the
@@ -114,8 +110,7 @@ even when it looks helpful.
   Then run the plan without asking for an approval; state it with its total
   duration in one line. Ask only when a test needs something from the user or
   touches what they use: their screen, their accounts, their data.
-- A test whose result cannot change a decision is not run. A test the plan
-  does not hold is a new plan.
+- A test the plan does not hold is a new plan.
 
 ## Irreversible risk
 
@@ -182,12 +177,9 @@ even when it looks helpful.
   authoritative (the route declarations, the queue enumeration, the entry
   point of the service), never from a plausible folder or endpoint name. What
   is not implemented is written as an explicit placeholder.
-- The documentation answers two questions only: what exists now, and how to
-  use it. Migration procedures, one-off operations on the former system,
-  cases met once during the setup and the history of earlier installations
-  are said in the conversation, not written.
-- The documentation describes what was observed. Hypotheses, interpretations,
-  open questions, "to confirm" sections and recommendations are said in the
+- The documentation says what exists now and how to use it, as observed.
+  Migration procedures, one-off operations, the history of the setup,
+  hypotheses, open questions and recommendations are said in the
   conversation, not written.
 
 ## Project knowledge
@@ -195,11 +187,9 @@ even when it looks helpful.
 - What you learn about how a project works (how to build, test or release
   it, a pitfall of its tools, a convention, a decision of the team) goes into
   `.claude/rules/<topic>.md` of its repository, one file per topic, never
-  into the auto memory. The memory lives on one machine, is versioned
-  nowhere, and no other developer or agent can read or review it.
-- This holds when the user asks to "remember" a project fact: the request is
-  met by the rule file, not by the memory. Writing a project fact to the
-  memory is forbidden.
+  into the auto memory, even when the user asks to "remember" it. The memory
+  lives on one machine, is versioned nowhere, and no other developer or agent
+  can read or review it.
 - A rule that concerns some files only declares them in a `paths` frontmatter
   (a YAML list of globs relative to the root of the repository), so it loads
   when those files are read or edited instead of at every session.
@@ -227,19 +217,15 @@ even when it looks helpful.
 
 - Each file appears directly in its final state in the commit that
   introduces it: no commit fixes, completes, rewords or removes what an
-  earlier commit of the same branch or MR/PR introduced. A fix to content not
-  pushed yet rewrites the history (`git commit --amend`, or a non-interactive
-  rebase through `git checkout --detach` and `git cherry-pick`), never adds a
-  commit.
+  earlier commit of the same branch or MR/PR introduced. A fix rewrites the
+  history (`git commit --amend`, or a non-interactive rebase through
+  `git checkout --detach` and `git cherry-pick`), never adds a commit, whether
+  the branch is pushed or not.
 
 ## Commit messages
 
 - Every commit message follows Conventional Commits 1.0.0
-  (<https://www.conventionalcommits.org/en/v1.0.0/>) to the letter: a subject
-  `<type>[(scope)][!]: <description>`, `feat` for a new feature and `fix` for
-  a bug fix, an optional body one blank line after the subject, optional
-  footers one blank line after the body, and a breaking change marked by `!`
-  before the colon or by a `BREAKING CHANGE:` footer.
+  (<https://www.conventionalcommits.org/en/v1.0.0/>) to the letter.
 
 ## Before pushing a PR/MR
 
