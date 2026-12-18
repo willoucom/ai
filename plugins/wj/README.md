@@ -5,10 +5,12 @@
 The output style
 [`output-styles/wj-behavior.md`](output-styles/wj-behavior.md)
 sets a lean working discipline: agree on the goal of an issue or a ticket
-before any work, build only what is asked, choose the simplest solution and
-propose one path at a time, deliver small increments, and ask a question when
-the request is ambiguous, in a form that can be answered without rereading
-earlier messages.
+before any work, build only what is asked, propose one path at a time, ask a
+question when the request is ambiguous, in a form that can be answered without
+rereading earlier messages, and, for code, choose the simplest solution and
+deliver small increments.
+Its rules are grouped by activity: general rules, solution research,
+specifications, code, documentation, and git and PR/MR.
 It also sets rules on numbering every question asked to the user `Q1`, `Q2`…
 from `Q1` in each response, AskUserQuestion included, and reading a bare
 number in an answer as an item of the subject, on acting only on instruction
